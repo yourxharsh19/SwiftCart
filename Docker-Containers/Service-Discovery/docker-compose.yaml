@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  service-discovery:
+    image: yourxharsh19/swiftcart-service-discovery:latest
+    container_name: swiftcart-service-discovery
+    ports:
+      - "8761:8761"     # expose Eureka on localhost:8761
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+      - EUREKA_CLIENT_REGISTER_WITH_EUREKA=false
+      - EUREKA_CLIENT_FETCH_REGISTRY=false
+    restart: unless-stopped
+    networks:
+      - swiftcart-net
+
+networks:
+  swiftcart-net:
+    driver: bridge

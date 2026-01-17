@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: swiftcart-api-gateway
+  profiles:
+    active: local
+
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: swiftcart-user-authentication-service-public-routes
+          uri: lb://swiftcart-user-auth-service
+          predicates:
+            - Path=/api/v1/auth/**
+
+
+        - id: swiftcart-user-authentication-service-private-routes
+          uri: lb://swiftcart-user-auth-service
+          predicates:
+            - Path=/api/v1/users/**
+
+        - id: swiftcart-product-service-public-routes
+          uri: lb://swiftcart-product-service
+          predicates:
+            - Path=/api/v1/products/**
+
+        - id: swiftcart-product-service-private-admin-routes
+          uri: lb://swiftcart-product-service
+          predicates:
+            - Path=/api/v1/admin/products/**
+          filters:
+            - name: RequireAdminRoleFilter
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    health:
+      show-details: always

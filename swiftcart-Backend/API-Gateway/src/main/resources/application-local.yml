@@ -1,0 +1,13 @@
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:pUvHPlReAa2AYTRBNTNUW0uwlMb1lQiREDR8ZpuKfzqpuz7ZKifaWj+UH7/uP/3ZlU/KhUDQXWM4jJMgmzJrtA==}
+    expiration: ${JWT_EXPIRATION:3600000}

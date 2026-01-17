@@ -1,0 +1,29 @@
+services:
+  swiftcart-db:
+    image: yourxharsh19/swiftcart-product-db:latest
+
+    container_name: swiftcart-product-db
+    restart: always
+    ports:
+      - "5433:5432"  # Host port 5433 mapped to container DB port 5432
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  product-service:
+    image: yourxharsh19/swiftcart-product-service:v2
+    container_name: product-service
+    restart: always
+    environment:
+      DB_HOST: swiftcart-db
+      DB_PORT: 5432
+      DB_NAME: swiftcart-product-db
+      DB_USER: postgres
+      DB_PASSWORD: password
+    ports:
+      - "8080:8080"  # Host port 8080 mapped to microservice port 8080
+    depends_on:
+      - swiftcart-db
+
+volumes:
+  db-data:
+

@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  user-auth-db:
+    image: swiftcart-user-auth-db
+    container_name: swiftcart-user-auth-db
+    environment:
+      POSTGRES_DB: swift_cart_auth
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5434:5432"
+    networks:
+      - swiftcart-net
+
+  user-auth-service:
+    image: swiftcart-user-auth-service
+    container_name: swiftcart-user-auth-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://user-auth-db:5432/swift_cart_auth
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+      EUREKA_CLIENT_ENABLED: "false"
+      JWT_SECRET: "pUvHPlReAa2AYTRBNTNUW0uwlMb1lQiREDR8ZpuKfzqpuz7ZKifaWj+UH7/uP/3ZlU/KhUDQXWM4jJMgmzJrtA=="
+    ports:
+      - "8083:8083"
+    depends_on:
+      - user-auth-db
+    networks:
+      - swiftcart-net
+
+networks:
+  swiftcart-net:
+    driver: bridge
